@@ -29,6 +29,8 @@
 /* --- RESET --- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
+[hidden] { display: none !important; }
+svg { overflow: hidden; vertical-align: middle; }
 body {
   font-family: var(--ff-body);
   background: var(--clr-dark);
@@ -149,7 +151,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 .btn-nav:hover { background: var(--clr-brand-d) !important; }
 
-/* hamburger */
+/* hamburger – hidden by default (desktop), shown on mobile via media query */
 .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
 .hamburger span {
   display: block; width: 24px; height: 2px;
@@ -181,6 +183,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   position: relative;
   z-index: 1;
   padding-top: 100px;
+  max-width: 720px;
 }
 .hero-label {
   font-size: .78rem;
@@ -270,7 +273,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .about { background: var(--clr-dark2); }
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 5fr 7fr;
   gap: 5rem;
   align-items: center;
 }
@@ -279,7 +282,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
-  aspect-ratio: 3/4;
+  aspect-ratio: 4/5;
+  max-height: 560px;
 }
 .about-img-frame img {
   width: 100%;
@@ -322,7 +326,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   font-size: .95rem;
   font-weight: 500;
 }
-.about-list svg { color: var(--clr-brand); flex-shrink: 0; }
+.about-list svg { color: var(--clr-brand); flex-shrink: 0; width: 20px; height: 20px; }
 
 /* --- OFFERS / CARDS --- */
 .offers { background: var(--clr-dark); }
@@ -388,9 +392,10 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .gallery { background: var(--clr-dark2); }
 .gallery-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 320px 220px;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: 340px 240px;
   gap: 1rem;
+  max-height: 600px;
 }
 .gallery-item {
   border-radius: var(--radius);
